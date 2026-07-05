@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pelé Digital Museum</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap');
+:root{--yellow:#FFDF00;--green:#009C3B;--green-dark:#00602a;--blue:#002776;--paper:#FAF7F0;--ink:#161616;--muted:#5b5b52;--line:rgba(22,22,22,.12);}
+[data-theme="dark"]{--paper:#111111;--ink:#f3f0e6;--muted:#a9a495;--line:rgba(243,240,230,.14);}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--ink);font-family:'Source Sans 3',sans-serif;line-height:1.6;transition:background .3s,color .3s;}
+h1,h2,h3,.display{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.02em;}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
+header.site-header{position:sticky;top:0;z-index:50;background:var(--green);color:white;border-bottom:4px solid var(--yellow);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;max-width:1080px;margin:0 auto;}
+.logo{font-family:'Oswald';font-size:22px;font-weight:700;letter-spacing:.04em;}
+.logo span{color:var(--yellow);}
+nav.links{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;font-weight:600;}
+nav.links a{padding:6px 2px;border-bottom:2px solid transparent;}
+nav.links a.current{border-bottom-color:var(--yellow);}
+.nav-tools{display:flex;align-items:center;gap:10px;}
+.nav-tools input[type="search"]{border:none;border-radius:20px;padding:7px 14px;font-size:13px;width:140px;}
+.icon-btn{background:rgba(255,255,255,.15);border:none;color:white;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:15px;}
+#menu-toggle{display:none;background:none;border:none;color:white;font-size:24px;cursor:pointer;}
+@media (max-width:860px){
+  nav.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--green);flex-direction:column;padding:16px 20px;gap:14px;}
+  nav.links.open{display:flex;}
+  #menu-toggle{display:block;}
+  .nav-tools input[type="search"]{width:100px;}
+}
+.hero{position:relative;overflow:hidden;padding:70px 20px 60px;text-align:center;background:linear-gradient(180deg,var(--green) 0%,var(--green-dark) 100%);color:white;scroll-margin-top:70px;}
+.hero .ten{position:absolute;right:-20px;top:-40px;font-family:'Oswald';font-weight:700;font-size:min(60vw,420px);color:rgba(255,255,255,.06);line-height:1;z-index:0;pointer-events:none;}
+.hero h1{font-size:clamp(34px,7vw,58px);position:relative;z-index:1;}
+.hero p{max-width:560px;margin:16px auto 0;color:rgba(255,255,255,.85);position:relative;z-index:1;}
+.hero .badge{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:700;font-size:12px;padding:4px 12px;border-radius:14px;margin-bottom:14px;}
+main{padding:0 0 20px;}
+section.page-section{padding:60px 0;border-bottom:1px solid var(--line);scroll-margin-top:70px;}
+section.page-section:last-child{border-bottom:none;}
+.eyebrow{color:var(--green);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;}
+[data-theme="dark"] .eyebrow{color:var(--yellow);}
+h2.section-title{font-size:clamp(24px,4vw,36px);margin-bottom:18px;}
+.ticket{position:relative;display:flex;background:var(--paper);border:1.5px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.04);}
+.ticket .stub{flex:0 0 84px;background:var(--green);color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Oswald';font-weight:700;position:relative;}
+.ticket .stub .year{font-size:20px;}
+.ticket .body{padding:14px 18px;flex:1;}
+.ticket .body h3{font-size:16px;margin-bottom:4px;text-transform:none;font-family:'Source Sans 3';font-weight:700;}
+.ticket .body p{color:var(--muted);font-size:14px;}
+.grid{display:grid;gap:18px;}
+.grid.cols-3{grid-template-columns:repeat(3,1fr);}
+.grid.cols-2{grid-template-columns:repeat(2,1fr);}
+@media (max-width:760px){.grid.cols-3,.grid.cols-2{grid-template-columns:1fr;}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px;transition:transform .2s,box-shadow .2s;}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08);}
+.card h3{font-size:16px;margin-bottom:6px;text-transform:none;}
+.stat{text-align:center;padding:18px;}
+.stat .big{font-family:'Oswald';font-size:clamp(26px,5vw,42px);color:var(--green);}
+[data-theme="dark"] .stat .big{color:var(--yellow);}
+.stat .label{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;}
+.gallery-grid figure{aspect-ratio:1;background:var(--green);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-family:'Oswald';font-size:13px;text-align:center;padding:8px;}
+.btn{display:inline-block;background:var(--green);color:white;font-weight:700;padding:10px 22px;border-radius:24px;border:none;cursor:pointer;font-size:14px;}
+.btn.yellow{background:var(--yellow);color:var(--ink);}
+footer.site-footer{background:var(--ink);color:var(--paper);padding:30px 20px;text-align:center;font-size:13px;}
+#search-results{position:absolute;top:100%;left:0;right:0;background:white;color:var(--ink);border-radius:0 0 10px 10px;box-shadow:0 10px 20px rgba(0,0,0,.15);max-height:280px;overflow:auto;z-index:60;}
+#search-results a{display:block;padding:10px 16px;border-bottom:1px solid var(--line);font-size:14px;}
+.search-wrap{position:relative;}
+input,textarea{background:var(--paper);color:var(--ink);}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important;}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="nav-inner">
+    <div class="logo">PELÉ <span>| O Rei</span></div>
+    <nav class="links"><a href="#home">Home</a><a href="#biography">Biography</a><a href="#timeline">Timeline</a><a href="#worldcups">World Cups</a><a href="#goals">Goals</a><a href="#records">Records</a><a href="#legacy">Legacy</a><a href="#brazil">Brazil</a><a href="#gallery">Gallery</a><a href="#quiz">Quiz</a><a href="#funfacts">Fun Facts</a><a href="#contact">Contact</a></nav>
+    <div class="nav-tools">
+      <div class="search-wrap"><input type="search" id="site-search" placeholder="Search..."><div id="search-results"></div></div>
+      <button class="icon-btn" id="theme-toggle">🌙</button>
+      <button id="menu-toggle">☰</button>
+    </div>
+  </div></header>
+<main>
+
+<section id="home" class="hero">
+  <div class="ten">10</div>
+  <span class="badge">Digital Museum</span>
+  <h1>Pelé — O Rei do Futebol</h1>
+  <p>Explore the life, career, and legacy of the only player to win three FIFA World Cups.</p>
+  <div style="margin-top:22px;"><a class="btn yellow" href="#biography">Start with his story</a></div>
+</section>
+<section class="page-section wrap">
+  <div class="grid cols-3">
+    <div class="stat card"><div class="big">3</div><div class="label">World Cup Titles</div></div>
+    <div class="stat card"><div class="big">1,279+</div><div class="label">Career Goals (Guinness)</div></div>
+    <div class="stat card"><div class="big">77</div><div class="label">Goals for Brazil</div></div>
+  </div>
+</section>
+
+<section id="biography" class="page-section wrap">
+  <div class="eyebrow">Biography</div>
+  <h2 class="section-title">Edson Arantes do Nascimento</h2>
+  <p style="max-width:700px;margin-bottom:24px;">Long before the world knew him as Pelé, he was Edson — named after Thomas Edison — a boy from a poor family in Bauru, who played football with a sock stuffed with rags because his family couldn't afford a real ball.</p>
+  <div class="grid cols-2">
+    <div class="card"><h3>Early Life</h3><p style="color:var(--muted);font-size:14px;">Born October 23, 1940, in Três Corações, Minas Gerais. His father, João Ramos do Nascimento ("Dondinho"), was also a footballer and taught him the game.</p></div>
+    <div class="card"><h3>Rise at Santos</h3><p style="color:var(--muted);font-size:14px;">Joined Santos FC at 15, debuting in September 1956 with a goal in a 7–1 win. Called up to Brazil's national team within a year, at just 16.</p></div>
+    <div class="card"><h3>Global Superstar</h3><p style="color:var(--muted);font-size:14px;">Three World Cup titles and a golden era with Santos made him a worldwide icon, reportedly one of the highest-paid athletes of his time.</p></div>
+    <div class="card"><h3>Later Years</h3><p style="color:var(--muted);font-size:14px;">Closed his career with the New York Cosmos (1975–1977), then became a lifelong ambassador for the sport. Died December 29, 2022, at age 82.</p></div>
+  </div>
+</section>
+
+<section id="timeline" class="page-section wrap">
+  <div class="eyebrow">Interactive Timeline</div>
+  <h2 class="section-title">A Career in Thirteen Moments</h2>
+  <div style="max-width:640px;">
+    <div class="ticket"><div class="stub"><span class="year">1940</span></div><div class="body"><h3>Born</h3><p>Edson Arantes do Nascimento is born on October 23 in Três Corações, Brazil.</p></div></div><div class="ticket"><div class="stub"><span class="year">1956</span></div><div class="body"><h3>Santos Debut</h3><p>Makes his senior debut for Santos FC at 15, scoring in a 7–1 win.</p></div></div><div class="ticket"><div class="stub"><span class="year">1957</span></div><div class="body"><h3>Brazil Debut</h3><p>Called up to the national team at 16, becoming Brazil's youngest scorer.</p></div></div><div class="ticket"><div class="stub"><span class="year">1958</span></div><div class="body"><h3>First World Cup</h3><p>Wins in Sweden at 17 — still the youngest World Cup winner ever — scoring twice in the final.</p></div></div><div class="ticket"><div class="stub"><span class="year">1962</span></div><div class="body"><h3>Second World Cup</h3><p>Brazil retains the title in Chile; Pelé plays a limited role after an early injury.</p></div></div><div class="ticket"><div class="stub"><span class="year">1966</span></div><div class="body"><h3>Group Stage Exit</h3><p>Brazil is eliminated early in England after Pelé is heavily fouled.</p></div></div><div class="ticket"><div class="stub"><span class="year">1969</span></div><div class="body"><h3>1,000th Goal</h3><p>Scores his celebrated 1,000th career goal, a penalty at the Maracanã.</p></div></div><div class="ticket"><div class="stub"><span class="year">1970</span></div><div class="body"><h3>Third World Cup</h3><p>Leads Brazil's legendary squad to victory in Mexico, scoring the opening goal in the final.</p></div></div><div class="ticket"><div class="stub"><span class="year">1974</span></div><div class="body"><h3>Leaves Santos</h3><p>Ends an 18-year spell at Santos FC.</p></div></div><div class="ticket"><div class="stub"><span class="year">1975</span></div><div class="body"><h3>Joins Cosmos</h3><p>Signs with the New York Cosmos, boosting football's US profile.</p></div></div><div class="ticket"><div class="stub"><span class="year">1977</span></div><div class="body"><h3>Retirement</h3><p>Plays his final professional match.</p></div></div><div class="ticket"><div class="stub"><span class="year">2000</span></div><div class="body"><h3>Player of the Century</h3><p>Named joint FIFA Player of the Century alongside Diego Maradona.</p></div></div><div class="ticket"><div class="stub"><span class="year">2022</span></div><div class="body"><h3>Passes Away</h3><p>Dies December 29 in São Paulo, at age 82.</p></div></div>
+  </div>
+</section>
+
+<section id="worldcups" class="page-section wrap">
+  <div class="eyebrow">World Cups</div>
+  <h2 class="section-title">The Only Three-Time Champion</h2>
+  <div class="grid cols-3" style="margin-bottom:30px;">
+    <div class="stat card"><div class="big">3</div><div class="label">Titles — a record no one has matched</div></div>
+    <div class="stat card"><div class="big">12</div><div class="label">Goals in 14 World Cup matches</div></div>
+    <div class="stat card"><div class="big">17y</div><div class="label">Age at his first title, still the youngest ever</div></div>
+  </div>
+  <div class="card" style="margin-bottom:16px;"><h3>1958 — Sweden</h3><p style="color:var(--muted);font-size:14px;margin-top:6px;">Started on the bench but broke through in the group stage, scored a hat-trick against France in the semifinal, then two goals in the 5–2 final win — youngest World Cup winner ever, at 17.</p></div>
+  <div class="card" style="margin-bottom:16px;"><h3>1962 — Chile</h3><p style="color:var(--muted);font-size:14px;margin-top:6px;">Injured early in the tournament; Brazil retained the title anyway, powered by teammates like Garrincha.</p></div>
+  <div class="card" style="margin-bottom:16px;"><h3>1966 — England</h3><p style="color:var(--muted);font-size:14px;margin-top:6px;">Brazil was knocked out in the group stage after Pelé was targeted with rough tackling throughout.</p></div>
+  <div class="card"><h3>1970 — Mexico</h3><p style="color:var(--muted);font-size:14px;margin-top:6px;">One of the greatest teams ever assembled. Pelé scored four goals in the tournament, including the opener in a 4–1 final win over Italy, and set up the closing goal for Carlos Alberto.</p></div>
+</section>
+
+<section id="goals" class="page-section wrap">
+  <div class="eyebrow">Greatest Moments</div>
+  <h2 class="section-title">Goals & Iconic Plays</h2>
+  <p style="max-width:680px;margin-bottom:20px;color:var(--muted);">Real footage is copyrighted, so these are described in words — search their names to watch the real clips.</p>
+  <div class="grid cols-2">
+    <div class="card"><h3>The Final Brace (1958)</h3><p style="color:var(--muted);font-size:14px;margin-top:6px;">A 17-year-old Pelé scored twice in the World Cup final against Sweden, including a memorable chest-and-volley finish.</p></div>
+    <div class="card"><h3>The Almost-Goal (1970)</h3><p style="color:var(--muted);font-size:14px;margin-top:6px;">Against Czechoslovakia, he spotted the keeper off his line and lobbed from inside his own half — it drifted just wide, still called one of the greatest attempts never scored.</p></div>
+    <div class="card"><h3>The Dummy (1970)</h3><p style="color:var(--muted);font-size:14px;margin-top:6px;">Against Uruguay, he let a through-ball run past him, wrong-footing the keeper, then collected it the other side and shot narrowly wide — never touching the ball once.</p></div>
+    <div class="card"><h3>Goal 1,000 (1969)</h3><p style="color:var(--muted);font-size:14px;margin-top:6px;">A penalty at the Maracanã celebrated as his 1,000th career goal, drawing a huge pitch invasion.</p></div>
+  </div>
+</section>
+
+<section id="records" class="page-section wrap">
+  <div class="eyebrow">Records</div>
+  <h2 class="section-title">Numbers That Still Stand</h2>
+  <div class="grid cols-3">
+    <div class="stat card"><div class="big">3</div><div class="label">World Cup titles — still the only 3-time winner</div></div>
+    <div class="stat card"><div class="big">92</div><div class="label">Career hat-tricks — a Guinness World Record</div></div>
+    <div class="stat card"><div class="big">77/92</div><div class="label">Brazil goals/caps — joint all-time top scorer with Neymar</div></div>
+    <div class="stat card"><div class="big">643</div><div class="label">Goals for Santos — the club's all-time top scorer</div></div>
+    <div class="stat card"><div class="big">4</div><div class="label">Separate World Cups scored in — one of only five players ever</div></div>
+    <div class="stat card"><div class="big">17y 239d</div><div class="label">Youngest World Cup goalscorer in history</div></div>
+  </div>
+  <div class="card" style="margin-top:20px;"><h3>A note on his total goal count</h3><p style="color:var(--muted);font-size:14px;margin-top:6px;">Figures between roughly 1,279 and 1,283 goals in 1,363 games are most commonly cited (including friendlies), and Guinness World Records recognizes this as the record. Bodies counting only official competitive matches report lower totals, since record-keeping on exhibition matches from that era was inconsistent.</p></div>
+</section>
+
+<section id="legacy" class="page-section wrap">
+  <div class="eyebrow">Legacy</div>
+  <h2 class="section-title">More Than a Footballer</h2>
+  <div class="grid cols-2">
+    <div class="card"><h3>The Beautiful Game</h3><p style="color:var(--muted);font-size:14px;margin-top:6px;">Widely credited with popularizing "the beautiful game" (jogo bonito), shaping how generations of Brazilian players approach football.</p></div>
+    <div class="card"><h3>Global Ambassador</h3><p style="color:var(--muted);font-size:14px;margin-top:6px;">His 1975 move to the New York Cosmos is credited with sparking American interest in professional football years before the sport had major US traction.</p></div>
+    <div class="card"><h3>Century Honors</h3><p style="color:var(--muted);font-size:14px;margin-top:6px;">Named Athlete of the Century by the IOC (1999) and joint FIFA Player of the Century with Diego Maradona (2000).</p></div>
+    <div class="card"><h3>Influence on Later Stars</h3><p style="color:var(--muted);font-size:14px;margin-top:6px;">Generations of Brazilian forwards — Ronaldo, Ronaldinho, Neymar — have been compared to, and inspired by, the standard he set.</p></div>
+  </div>
+</section>
+
+<section id="brazil" class="page-section wrap">
+  <div class="eyebrow">Brazil National Team</div>
+  <h2 class="section-title">A Career in the Seleção</h2>
+  <div class="grid cols-3">
+    <div class="stat card"><div class="big">92</div><div class="label">Caps for Brazil (1957–1971)</div></div>
+    <div class="stat card"><div class="big">77</div><div class="label">International goals</div></div>
+    <div class="stat card"><div class="big">80.4%</div><div class="label">Win rate in matches he played</div></div>
+  </div>
+  <div class="card" style="margin-top:20px;"><p style="color:var(--muted);font-size:14px;">Debuted July 7, 1957 against Argentina at 16 years and eight months, scoring in the same match — still Brazil's youngest ever goalscorer. Played his final match for the Seleção in July 1971, with seven international hat-tricks, the most of any Brazilian player.</p></div>
+</section>
+
+<section id="gallery" class="page-section wrap">
+  <div class="eyebrow">Gallery</div>
+  <h2 class="section-title">Photo Gallery</h2>
+  <p style="max-width:680px;margin-bottom:20px;color:var(--muted);font-size:14px;">Real historical photographs of Pelé are copyrighted, so this gallery uses labeled tiles in Brazil's colors instead — a nod to each iconic moment without reproducing anyone else's photography.</p>
+  <div class="gallery-grid">
+    <figure title="1958 World Cup Final">1958 World Cup Final</figure><figure title="Santos FC, No. 10">Santos FC, No. 10</figure><figure title="1970 Final vs Italy">1970 Final vs Italy</figure><figure title="With the Jules Rimet Trophy">With the Jules Rimet Trophy</figure><figure title="New York Cosmos era">New York Cosmos era</figure><figure title="Training at Santos">Training at Santos</figure><figure title="Brazil National Team">Brazil National Team</figure><figure title="1969 — Goal 1,000">1969 — Goal 1,000</figure><figure title="Retirement Match">Retirement Match</figure>
+  </div>
+</section>
+
+<section id="quiz" class="page-section wrap" style="max-width:640px;">
+  <div class="eyebrow">Quiz</div>
+  <h2 class="section-title">Test Your Pelé Knowledge</h2>
+  <div id="quiz-box"></div>
+  <div id="quiz-result" style="display:none;text-align:center;margin-top:20px;">
+    <h2 class="section-title" id="quiz-score-text">Score</h2>
+    <button class="btn" onclick="startQuiz()">Try Again</button>
+  </div>
+</section>
+
+<section id="funfacts" class="page-section wrap" style="max-width:680px;">
+  <div class="eyebrow">Fun Facts</div>
+  <h2 class="section-title">Did You Know?</h2>
+  <div class="grid cols-2">
+    <div class="card"><p>Pelé's real name, Edson, is believed to have been inspired by inventor Thomas Edison.</p></div>
+    <div class="card"><p>He scored on his senior debut for Santos in 1956 — in a 7–1 win — at just 15 years old.</p></div>
+    <div class="card"><p>He is still the youngest player ever to win a FIFA World Cup, at 17 years old in 1958.</p></div>
+    <div class="card"><p>He starred as a footballer in the 1981 film "Escape to Victory," alongside Sylvester Stallone.</p></div>
+    <div class="card"><p>He remained Brazil's all-time top scorer for over 60 years, until Neymar matched his tally in 2022.</p></div>
+    <div class="card"><p>In 2000, he was named joint FIFA Player of the Century, sharing the honor with Diego Maradona.</p></div>
+  </div>
+</section>
+
+<section id="contact" class="page-section wrap" style="max-width:640px;">
+  <div class="eyebrow">About</div>
+  <h2 class="section-title">About This Project</h2>
+  <p style="color:var(--muted);margin-bottom:20px;">This digital museum is a student-built, fan-made educational project celebrating Pelé's career. It is not affiliated with Pelé's estate, Santos FC, the Brazilian Football Confederation, or FIFA.</p>
+  <div class="grid cols-2">
+    <div class="card"><h3 style="margin-bottom:10px;">Built By</h3><p style="color:var(--muted);font-size:14px;">Designed and coded as an original student portfolio piece — research, layout, and every section built from scratch for this project.</p></div>
+    <div class="card"><h3 style="margin-bottom:10px;">Sources</h3><p style="color:var(--muted);font-size:14px;">Facts referenced from FIFA.com, Encyclopaedia Britannica, ESPN, Wikipedia, and Goal.com.</p></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <p>A fan-made digital museum celebrating Edson Arantes do Nascimento — Pelé (1940–2022). Built as an educational student portfolio project. Not affiliated with Pelé's estate, Santos FC, or FIFA.</p>
+  <p style="margin-top:8px;">Sources: FIFA.com, Britannica, ESPN, Wikipedia, Goal.com</p>
+</footer>
+<script>
+const memStore = {};
+const safeStorage = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return memStore[k] ?? null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){ memStore[k]=v; } }
+};
+function applyTheme(theme){
+  document.documentElement.setAttribute('data-theme', theme);
+  const btn = document.getElementById('theme-toggle');
+  if(btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+}
+applyTheme(safeStorage.get('pele_theme') || 'light');
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  const themeBtn = document.getElementById('theme-toggle');
+  themeBtn.addEventListener('click', ()=>{
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next); safeStorage.set('pele_theme', next);
+  });
+
+  const toggle = document.getElementById('menu-toggle');
+  const links = document.querySelector('nav.links');
+  toggle.addEventListener('click', ()=> links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> links.classList.remove('open')));
+
+  // highlight current section on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = links.querySelectorAll('a');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        navLinks.forEach(a=>a.classList.remove('current'));
+        const active = links.querySelector('a[href="#'+entry.target.id+'"]');
+        if(active) active.classList.add('current');
+      }
+    });
+  }, {rootMargin:'-40% 0px -55% 0px'});
+  sections.forEach(s=>obs.observe(s));
+
+  const searchInput = document.getElementById('site-search');
+  const resultsBox = document.getElementById('search-results');
+  searchInput.addEventListener('input', ()=>{
+    const q = searchInput.value.trim().toLowerCase();
+    if(!q){ resultsBox.innerHTML=''; resultsBox.style.display='none'; return; }
+    const matches = SITE_INDEX.filter(item => item.title.toLowerCase().includes(q) || item.keywords.some(k=>k.includes(q))).slice(0,6);
+    resultsBox.innerHTML = matches.length ? matches.map(m => '<a href="#'+m.id+'">'+m.title+'</a>').join('') : '<a href="#" style="color:#888">No sections found</a>';
+    resultsBox.style.display='block';
+  });
+  document.addEventListener('click', (e)=>{ if(!e.target.closest('.search-wrap')) resultsBox.style.display='none'; });
+  resultsBox.addEventListener('click', ()=> resultsBox.style.display='none');
+});
+
+const SITE_INDEX = [{"id":"home","title":"Home","keywords":["home"]},{"id":"biography","title":"Biography","keywords":["biography"]},{"id":"timeline","title":"Timeline","keywords":["timeline"]},{"id":"worldcups","title":"World Cups","keywords":["world cups"]},{"id":"goals","title":"Goals","keywords":["goals"]},{"id":"records","title":"Records","keywords":["records"]},{"id":"legacy","title":"Legacy","keywords":["legacy"]},{"id":"brazil","title":"Brazil","keywords":["brazil"]},{"id":"gallery","title":"Gallery","keywords":["gallery"]},{"id":"quiz","title":"Quiz","keywords":["quiz"]},{"id":"funfacts","title":"Fun Facts","keywords":["fun facts"]},{"id":"contact","title":"Contact","keywords":["contact"]}];
+
+const QUESTIONS = [
+  {q:"How many FIFA World Cups did Pelé win?", options:["Two","Three","Four"], answer:1},
+  {q:"What club did Pelé spend most of his career with?", options:["Flamengo","Santos FC","Corinthians"], answer:1},
+  {q:"How old was Pelé when he won his first World Cup?", options:["17","21","25"], answer:0},
+  {q:"Which American club did Pelé join in 1975?", options:["LA Galaxy","New York Cosmos","Miami FC"], answer:1},
+  {q:"What is Pelé's real full name?", options:["Edson Arantes do Nascimento","Carlos Alberto Silva","Joao Ramos Santos"], answer:0},
+  {q:"Which country hosted the 1970 World Cup, Pelé's third title?", options:["Brazil","Mexico","Spain"], answer:1},
+  {q:"What nickname is Pelé known by in Brazil?", options:["O Rei (The King)","O Touro (The Bull)","O Anjo (The Angel)"], answer:0},
+  {q:"How many goals did Pelé score for Brazil's national team?", options:["50","65","77"], answer:2},
+];
+let qIndex = 0, score = 0;
+function startQuiz(){
+  qIndex = 0; score = 0;
+  document.getElementById('quiz-result').style.display='none';
+  renderQuestion();
+}
+function renderQuestion(){
+  const box = document.getElementById('quiz-box');
+  if(qIndex >= QUESTIONS.length){
+    box.innerHTML = '';
+    document.getElementById('quiz-result').style.display='block';
+    document.getElementById('quiz-score-text').textContent = 'You scored ' + score + ' / ' + QUESTIONS.length;
+    return;
+  }
+  const item = QUESTIONS[qIndex];
+  box.innerHTML = '<div class="card"><h3>Question ' + (qIndex+1) + ' of ' + QUESTIONS.length + '</h3>' +
+    '<p style="margin:12px 0;">' + item.q + '</p>' +
+    item.options.map((opt,i)=>'<button style="display:block;width:100%;margin-bottom:8px;background:transparent;border:2px solid var(--green);color:var(--ink);padding:10px;border-radius:22px;cursor:pointer;font-size:14px;" data-i="'+i+'">'+opt+'</button>').join('') +
+    '</div>';
+  box.querySelectorAll('button[data-i]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const chosen = parseInt(btn.dataset.i,10);
+      if(chosen === item.answer){ score++; btn.style.background='var(--green)'; btn.style.color='white'; }
+      else { btn.style.background='#e2483d'; btn.style.color='white'; }
+      setTimeout(()=>{ qIndex++; renderQuestion(); }, 600);
+    });
+  });
+}
+startQuiz();
+</script>
+</body>
+</html>
